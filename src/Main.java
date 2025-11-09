@@ -111,12 +111,11 @@ public class Main {
 
         for (int i = 0; i < attempt.length(); i++) {
             String tryLetter = String.valueOf(attempt.charAt(i));
-            if (currentWord.contains(tryLetter)) {
-                if (String.valueOf(currentWord.charAt(i)).equals(tryLetter)) {
-                    boardAttempt.append(GREEN_B);
-                } else {
-                    boardAttempt.append(YELLOW_B);
-                }
+
+            if (String.valueOf(currentWord.charAt(i)).equals(tryLetter)) {
+                boardAttempt.append(GREEN_B);
+            } else if (currentWord.contains(tryLetter)) {
+                boardAttempt.append(YELLOW_B);
             } else {
                 boardAttempt.append(BLACK_B);
             }
